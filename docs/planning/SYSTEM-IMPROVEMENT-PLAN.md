@@ -208,16 +208,70 @@ includes Omarchy light/dark parity and explicit System/Light/Dark preference
 behavior. Complete WCAG workflow review, all-persona visual acceptance, and
 hosted preview review remain open.
 
-### 2026-12-14 continuation — FireCraft 0.4.0 live release drift
+### Historical checkpoint — FireCraft 0.4.0 live release drift (before #107 merge)
 
 PR #107's hosted sweep `49342956279` passed 35/37 phases and exposed a
 version-only FireCraft mismatch: production serves 0.4.0 while the WebOS
 registry, fetch script and PWA cache stamp expected 0.3.22. The official
 upstream release archive checksum and deployed JS/WASM/service-worker bytes
 were verified against the release. The version regression test failed before
-the coordinated pin change and passes after it. Updated exact-head CI/E2E,
-screenshots, and final Standards/Spec review are pending. Do not merge PR #107
-or close original draft PR #102 until current exact-head required checks pass.
+the coordinated pin change and passes after it. This checkpoint is superseded
+by the next section: PR #107 has merged, its exact-head and post-merge checks
+passed, and PR #102 was closed as superseded.
+
+### 2026-12-14 continuation — theme merge and current-state refresh
+
+PR #107 merged through protection as `c4be148d7e558ceb130ec32f7d322e6c21bd560d`.
+Exact-head CI/E2E `49355996375`, CodeQL `49355996521`, post-merge main CI/E2E
+`49357057694`, and CodeQL `49357056261` passed. The merge includes the
+System/Light/Dark preference, verified FireCraft v0.4.0 pins, and forced-colors
+fallback. Standards and Spec reviews found no remaining issues after updating
+the progress board and strengthening the browser assertions. Reviewed Light and
+forced-colors screenshots; the latter shows a system-colored surface and
+visible keyboard focus. Local `npm run ci` reports 106 files / 1,727 tests,
+98.79% statements, 94.90% branches, 99.03% functions, and 99.86% lines; the
+requested statement/branch targets remain unmet. Aegis v0.6.7 is pinned and
+passes at 1,477 findings with zero semantic baseline changes.
+
+Draft PR #102 was closed as superseded after comparing its current tree with
+main: it adds no files absent from main and its theme changes are earlier
+snapshots of the migrated work. The branch `feat/os-themes-polish-2026-12-14`
+is preserved. Eight non-main branches remain; compare counts and recovery
+owners are recorded in [PR and branch reconciliation](PR-AND-BRANCH-RECONCILIATION.md).
+GitHub reports zero open CodeQL, Dependabot, and secret-scanning alerts. The
+production site still serves `webos-v3.25.0`; the active local Cloudflare build
+token has no verified Pages/R2 write scope, so no release/deployment was made.
+GitForge authentication is unavailable. Next execution: complete the #37
+acceptance matrix and risk-ranked statement/branch coverage slices, finish
+TH-106/107 manual and responsive review, and verify deployment credentials
+before considering a release. Keep #37
+open until release-bundle and manual AT acceptance are proven. Published the
+prepared Wiki Home link after merge at commit
+`a3ef3024ec734fc68036ac48fe3e891b242953de`; rendered Home and its canonical
+plan link returned HTTP 200.
+
+### 2026-12-14 continuation — offline sweep and Notepad accessibility
+
+PR #109 corrected the offline sweep so it waits for the textarea in the
+focused Notepad instance before typing. This removes a browser-test race
+caused by the app's single-instance lifecycle; exact-head and post-merge
+CI/E2E and CodeQL passed. Screenshot review of the offline note then exposed
+a separate fixed-dark-surface/theme-ink contrast defect. PR #110 replaced
+hard-coded Notepad surface, text, border and state colors with active theme
+tokens and restored visible `:focus-visible` outlines. Exact-head CI/E2E
+`49370546278`, CodeQL `49370546065`, post-merge CI/E2E `49371770560`, and
+CodeQL `49371770437` passed on main `dfc0dd12ed7a1ce70ee2ee580ffe5439bd6cf8ed`.
+Independent Standards and Spec reviews found no actionable findings, and the
+initial, narrow-window, and offline screenshots were inspected. The Aegis
+candidate from the exact PR run removes two fixed missing-focus findings and
+adds none; its generated baseline is 1,475 findings and passes the pinned scan.
+
+Remaining system work is still open: statement coverage is 98.79% and branch
+coverage 94.90%, below the user's 99% goal; the #37 scenario evidence matrix,
+manual keyboard/zoom/assistive-technology and responsive review, branch
+semantic dispositions, release/deployment credential proof, served-byte
+verification, GitForge validation, and current docs PR #108 checks remain.
+See the latest [session receipt](SESSIONS.md#2026-12-14--offline-notepad-e2e-and-theme-remediation).
 
 #### Expanded executable phases
 
@@ -232,17 +286,17 @@ record. Dependencies are ordered; each task remains independently reviewable.
 | 2 Release | 2.1 Re-read release runbook and tag workflow. 2.2 Validate credential scopes without disclosing secrets. 2.3 If denied, request an authorized administrator rotation. 2.4 Verify rollback, deploy, then compare served assets/SW/cache and release metadata to the exact build. | Tagged build from verified main is live byte-for-byte with rollback recorded. | v3.25.0 is last known release; write access unproven. |
 | 3 MVP | 3.1 Refresh #37 matrix. 3.2 Verify each supported app handoff one at a time. 3.3 Run populated disposable-profile restore and tamper/quota/interruption/rollback on release build. 3.4 Complete keyboard, zoom, screen-reader and manual AT acceptance. 3.5 Close #37 only after all P0 proof. | Issue-linked workflow/browser/AT evidence with limits. | Release, full handoff and manual AT gaps. |
 | 4 Frontend/accessibility | 4.1 Define browser/device/zoom/input matrix. 4.2 Audit complete critical pages/processes against WCAG 2.1 AA. 4.3 Fix one verified defect per TDD slice. 4.4 Inspect responsive screenshots, reduced motion, contrast and focus. | No critical A/AA failures in declared complete flows; AAA enhancements tracked separately. | Token contrast checks are scoped; full process/device audit pending. |
-| 5 Test quality | 5.1 Recompute clean-main coverage. 5.2 Prioritize gaps in data loss, authorization, bridge trust and recovery. 5.3 Add public-seam tests one failing case at a time. 5.4 Raise floors monotonically only with meaningful behavior. 5.5 Consider bounded mutation testing after cost/target review. | Reproducible per-metric results and useful critical-path assertions. | Current branch coverage is 94.86% (ratchet 94.85%); close remaining 4.14 points by risk-ranked uncovered behavior, never by asserting meaningless lines. |
+| 5 Test quality | 5.1 Recompute clean-main coverage. 5.2 Prioritize gaps in data loss, authorization, bridge trust and recovery. 5.3 Add public-seam tests one failing case at a time. 5.4 Raise floors monotonically only with meaningful behavior. 5.5 Consider bounded mutation testing after cost/target review. | Reproducible per-metric results and useful critical-path assertions. | Current main branch coverage is 94.90% (configured ratchet 94.85%); close the remaining 4.10 points by risk-ranked uncovered behavior, never by asserting meaningless lines. Statement coverage is 98.79%, 0.21 points below target. |
 | 6 Architecture/security | 6.1 Review broker, iframe RPC, persistence, terminal fallback and third-party boundaries. 6.2 Record evidence-based smells. 6.3 Refactor only for a verified defect or locality benefit. 6.4 Adopt checksum-verified Aegis v0.6.7 and compare findings semantically; keep the generated baseline in sync. | No high-impact unresolved finding; residuals have owners and boundaries. | Aegis v0.6.7 adopted with zero added findings; wider architecture review pending. |
 | 7 Docs/Wiki | 7.1 Refresh stale receipts/indexes. 7.2 Keep task lifecycle, links and module index verified. 7.3 Compare publish-ready Wiki with canonical docs and publish actual drift. 7.4 Document decisions that alter implementation. 7.5 Build a deduplicated acceptance-requirement matrix from active issues, accepted plans, and open PR specs. 7.6 Validate required fields and links in each matrix row. | Current indexes, complete active task evidence and matching Wiki commit; ≥99% of in-scope requirement rows complete and linked, with 100% of P0 rows complete. | Denominator and completeness schema now defined below; row inventory, baseline percentage, and validator remain to be built. |
-| 8 Backlog/branches | 8.1 Review #96 against current scope. 8.2 Compare each branch's unique commits and tree semantics. 8.3 Recover only non-superseded work via reviewed PR. 8.4 Close PRs with rationale; delete branches only after proving no unique/dependent work. | Every issue/PR/ref has a current, evidence-backed disposition. | Eight legacy non-main branches contain unique work; preserve. |
+| 8 Backlog/branches | 8.1 Review #96 against current scope. 8.2 Compare each branch's unique commits and tree semantics. 8.3 Recover only non-superseded work via reviewed PR. 8.4 Close PRs with rationale; delete branches only after proving no unique/dependent work. | Every issue/PR/ref has a current, evidence-backed disposition. | Eight non-main branches remain. Commit counts alone do not prove unique behavior; #102 is closed as superseded after its tree comparison, while its branch remains preserved. Continue semantic review of the other refs. |
 
 #### Research basis and limits
 
 The 99% metric target does not prove defect absence: executed-line coverage
-cannot show assertion quality. Current branch coverage is 94.86%, 4.14
+cannot show assertion quality. Current main branch coverage is 94.90%, 4.10
 percentage points below the requested target; the configured ratchet remains
-94.85%. Prioritize uncovered branches in backup/restore, capability
+94.85%. Statement coverage is 98.79%, 0.21 points below target. Prioritize uncovered branches in backup/restore, capability
 authorization, iframe message validation and the highest-gap modules in the
 coverage report. Docs gates currently measure resolvable references and
 source-module index completeness; they do not provide a meaningful
@@ -429,24 +483,24 @@ Record the score, evidence, untested boundaries and owner in the relevant task r
 
 | ID | Phase | Dependencies | Exit criteria | Status |
 |---|---|---|---|---|
-| A | Baseline and task ledger | None | Current main, issues, PRs, alerts, safeguards, CI, production and Wiki are recorded with evidence; planning/task indexes point here | Complete (refreshed 2026-12-02; PR #86 merged and post-merge gates passed) |
-| B | Deliver #37 local-first MVP evidence | A | Supported scenario matrix is truthful; clean-profile workflows verify bytes, persistence, recovery, browser/network limits, keyboard path and released bundle; issue closes only if every P0 criterion passes | In progress; main `44e60e0` post-merge CI/E2E `46828033559` and CodeQL `46828033558` passed. PR #86 added the user-controlled Browser-download-to-Files handoff; exact head `82e72ec` passed CI/Aegis/E2E `46827398618`, CodeQL `46827398513` / check `143276204241`, including the byte round-trip. Screenshot `webos-browser-files-shots/03-browser-download-files-imported.png` was reviewed; Files shows `browser-import.txt` at 60 B. Aegis v0.6.6 checksum passed; the new low `try-catch-bulk` finding was fixed, and generator output retained 1,397 semantic findings with 61 source-line fingerprint moves only. Local full CI passes (103 test files / 1,594 tests; 98.82% statements / 94.87% branches / 98.97% functions / 99.90% lines). No dependency manifests changed. Tag `v3.26.0` workflow `46803126714` passed CI/CodeQL but Cloudflare rejected the deploy token; production last verified at v3.25.0 (05:19 UTC). Deterministic FireCraft handoff and release deployment remain open. |
-| C | Quality and accessibility | A | Fresh quality receipts are easy to find; keyboard/screen-reader and reduced-motion paths have user-facing acceptance coverage in addition to contrast tests | In progress; keyboard Files passes on PR/main; manual screen-reader acceptance remains outstanding. |
+| A | Baseline and task ledger | None | Current main, issues, PRs, alerts, safeguards, CI, production and Wiki are recorded with evidence; planning/task indexes point here | Complete; refreshed 2026-12-14 after PR #107. Current snapshot is recorded here and in PR/branch reconciliation. |
+| B | Deliver #37 local-first MVP evidence | A | Supported scenario matrix is truthful; clean-profile workflows verify bytes, persistence, recovery, browser/network limits, keyboard path and released bundle; issue closes only if every P0 criterion passes | In progress; automated shell/browser flows and populated-profile backup recovery have receipts. Remaining: supported-workflow matrix, release-bundle verification, manual acceptance and deployment. Keep #37 open. |
+| C | Quality and accessibility | A | Fresh quality receipts are easy to find; keyboard/screen-reader and reduced-motion paths have user-facing acceptance coverage in addition to contrast tests | In progress; automated contrast, keyboard and forced-colors evidence pass. Manual TH-106 screen-reader/zoom acceptance remains outstanding. |
 | D | Embedded-app protocol ownership | A | Filesystem and app-RPC contracts are explicit; origin/source/request correlation/teardown tests pass; no protocol behavior changes without contract coverage | Complete: PR #63 merged; exact-head and post-merge CI/E2E and CodeQL passed; independent reviews clean |
 | E | Page Agent lifecycle ownership | D or independent seam confirmation | Start/stop/consent/token/disconnect policy is behind a small coordinator boundary and stale callbacks are covered | Complete: PR #64 merged as `a4ebd21`; exact-head and post-merge CI/E2E and CodeQL passed; independent reviews clean |
-| F | E2E sweep maintainability | Existing sweep acceptance preserved | Reusable driver and behavior phases retain names, screenshots, reports and complete-run behavior; targeted phases aid diagnosis | Complete: PR #65 and #66 merged; exact-head and post-merge CI/E2E and CodeQL passed. CI retains 51 full-sweep screenshots and 3 targeted screenshots; desktop readiness is asserted before its screenshot. |
-| G | Frontend visual ownership | C | One component region at a time is locally owned; desktop/mobile screenshots at supported widths and zoom, system-font fallbacks, focus/contrast checks show parity or intentional improvement | In progress; a 1440px CI desktop capture identified small desktop icon labels/version tags (0.72rem/0.6rem). Local 390px capture timed out, so no CSS was changed; verify narrow and zoomed layouts before tuning this region. #69 improved offline status contrast; #70/#75 screenshots were reviewed and the Snippet icon defect is fixed. |
-| H | Docs and Wiki parity | A through G | Indexes describe current sources; task/history/memory records contain verified outcomes; Wiki navigation matches canonical docs and is published/rendered | In progress; Wiki navigation is published and #76 release instructions are current. This receipt refresh updates the current baseline and task/session records. |
-| I | Release and deployment | B through H | Exact release candidate passes CI, Aegis, CodeQL, dependency review, E2E and screenshots; deployment serves expected cache and asset hashes; rollback version is recorded | In progress; PR #76 enforces exact-tag CI/Aegis/CodeQL, version/HISTORY checks, tested-artifact deployment, PWA/registry asset checks, checksums, SBOM, deployed byte/cache verification and production smoke. Tag `v3.26.0` exists, but workflow `46803126714` stopped at deployment because Cloudflare rejected the configured token (9109); production remains v3.25.0 and no draft release was created. |
+| F | E2E sweep maintainability | Existing sweep acceptance preserved | Reusable driver and behavior phases retain names, screenshots, reports and complete-run behavior; targeted phases aid diagnosis | Complete: PRs #65/#66 merged; current hosted E2E passes. |
+| G | Frontend visual ownership | C | One component region at a time is locally owned; desktop/mobile screenshots at supported widths and zoom, system-font fallbacks, focus/contrast checks show parity or intentional improvement | In progress; PR #107 merged theme modes and forced-colors support with exact-head and post-merge E2E receipts. Complete remaining persona responsive review, manual TH-106/107 acceptance and measured follow-up defects. |
+| H | Docs and Wiki parity | A through G | Indexes describe current sources; task/history/memory records contain verified outcomes; Wiki navigation matches canonical docs and is published/rendered | In progress; Wiki Home and navigation are published and verified. PR #108 reconciles current task, progress, history and phased-plan records; complete exact-head checks before merge. |
+| I | Release and deployment | B through H | Exact release candidate passes CI, Aegis, CodeQL, dependency review, E2E and screenshots; deployment serves expected cache and asset hashes; rollback version is recorded | Blocked on verified Cloudflare Pages/R2 write scope and #37 product acceptance. Production serves v3.25.0; the active local build token's deployment scope is unverified. |
 
 ## Execution order
 
-1. Complete A and retain the evidence above.
+1. Keep the baseline current when PRs, alerts, branches or release state change.
 2. Map each #37 P0 scenario to implemented behavior, missing behavior, test seam, release status and public support statement. Do not infer support from an app launch or passing unit test.
 3. Implement the smallest missing P0 vertical slice at confirmed user-facing seams. Run focused tests after each slice; do not grow scope into AI, general OS parity, WASM execution, or native delivery.
-4. Complete C and D. Do E and F as separate reviewable changes so lifecycle behavior and test-driver behavior remain attributable.
+4. Finish the remaining C and G accessibility/responsive acceptance; D, E and F are complete and should only be revisited for new evidence.
 5. Improve G only with a measured visual target and screenshot review; avoid a wholesale stylesheet rewrite.
-6. Complete H, then I. Publish the Wiki and deploy only after the exact reviewed candidate has passed repository gates.
+6. Complete H, then I. The Wiki is published; merge PR #108 only after exact-head checks, and deploy only after the exact reviewed candidate passes repository gates and the credential scope is verified.
 
 ## Remaining issue and branch reconciliation
 

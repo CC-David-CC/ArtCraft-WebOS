@@ -2,27 +2,33 @@
 
 ## Current verified state (2026-12-14)
 
-Main is `2272a1415f60b3037b2f12f12abbc9f5c8eed126`. Authenticated GitHub API
-queries on 2026-12-14 returned zero open CodeQL, Dependabot, and secret-scanning
-alerts. The active `Safeguards` ruleset requires the full WebOS CI and CodeQL
-contexts with strict up-to-date checks. Open PRs are #107 (theme work), draft
-#102 (prior theme work, preserved), and draft #96 (long-range roadmap); open
-issues are #13, #16, #18, #19, #21, and #37. Aegis v0.6.7 is now latest; issue
-#304 remains open upstream. Production deployment and GitForge validation remain
-unverified/blocked as recorded in the relevant task receipts. Nine non-main
-branches are preserved; inspect unique commits before any deletion.
+Main is `dfc0dd12ed7a1ce70ee2ee580ffe5439bd6cf8ed`, the protected squash merge
+of PR #110. Exact-head CI/E2E `49370546278` and CodeQL `49370546065` passed;
+post-merge CodeQL `49371770437` and CI/E2E `49371770560` also passed. PR #109's
+exact-head and post-merge CI/E2E and CodeQL checks passed. Authenticated GitHub APIs on 2026-12-14 returned
+zero open CodeQL, Dependabot, and secret-scanning alerts. Active `Safeguards`
+requires the full WebOS CI and CodeQL contexts. Draft PR #96 and docs PR #108
+are open. PR #102 is closed as superseded, with its branch preserved. Open
+issues remain #13, #16, #18, #19, #21, and #37. Nine non-main branches remain:
+eight legacy branches pending semantic review and the active docs PR branch.
+Aegis v0.6.7 now reports 1,475 findings after the Notepad fix resolved two
+focus findings without adding any.
 
-PR #107 currently points at `6957cf4e86ca78dbf2db6fb86ee27aebfcdb1743`.
-It carries the persona/theme integration, verified FireCraft v0.4.0 pins,
-System/Light/Dark appearance, and forced-colors shell fallback. Local `npm run
-ci` passed (106 files, 1,727 tests, 98.79% statements, 94.90% branches, 99.03%
-functions, 99.86% lines); Aegis 0.6.7 reports 1,477 triaged findings with no
-semantic baseline changes. The full hosted CI/E2E and CodeQL checks for this
-exact head are running as `49355810942` and `49355810866`. Hosted CI on prior
-head `c31ddf3` passed all gates and 37 E2E phases; the local Chromium attempt
-failed before setup due to a screenshot timeout and is not counted as a pass.
-TH-106 and TH-107 remain partial pending the latest hosted run and manual
-keyboard, zoom, assistive-technology, and persona visual reviews.
+The merged theme work includes the verified FireCraft v0.4.0 pins, KDE and
+ChromeOS personas, seven light/dark palette families, System/Light/Dark mode,
+and forced-colors shell support. On PR #110 before the final focus-only
+selector assertion, local `npm run ci` passed (106 files, 1,728 tests, 98.79%
+statements, 94.90% branches, 99.03% functions, 99.86% lines). Exact PR #110
+hosted CI passed with the final diff and updated 1,475-finding baseline.
+Hosted screenshots for Light and forced-colors modes were reviewed; forced
+colors shows system surfaces and a visible keyboard focus outline. Manual
+keyboard-only, zoom, non-text contrast, assistive-technology, and all-persona
+responsive visual acceptance remain open under TH-106/TH-107. Production
+returns HTTP 200 and still serves `webos-v3.25.0`; no release or deployment
+was made. Local Cloudflare build token is active but its Pages/R2 write scope
+is unproven; GitForge authentication remains unavailable. The enabled GitHub
+Wiki was updated at `a3ef3024ec734fc68036ac48fe3e891b242953de`; rendered Home
+and the canonical plan link both returned HTTP 200.
 See the [current system improvement audit](SYSTEM-IMPROVEMENT-PLAN.md) and
 [active execution task](../tasks/active/SYSTEM-IMPROVEMENT.md).
 

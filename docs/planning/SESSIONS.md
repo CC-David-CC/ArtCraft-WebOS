@@ -1488,3 +1488,93 @@ only for the scanner's byte-count metadata after the CSS change. Exact-head
 hosted verification for these latest changes and fresh Standards/Spec reviews
 remain pending. Manual keyboard, zoom, non-text contrast and assistive
 technology review remain open under TH-106.
+
+### 2026-12-14 — theme PR #107 merge and current refresh
+
+PR #107 merged through the active `Safeguards` ruleset as
+`c4be148d7e558ceb130ec32f7d322e6c21bd560d`. Exact-head CI/E2E
+`49355996375`, CodeQL `49355996521`, post-merge main CI/E2E `49357057694`,
+and CodeQL `49357056261` passed. The E2E sweep passed all configured phases.
+Reviewed Light and forced-colors screenshots: mode controls are visible after
+scrolling; forced-colors replaces translucent shell chrome with system colors,
+hides wallpaper, and shows the keyboard focus outline.
+
+Independent Standards and Spec reviews of the final PR diff found no remaining
+issues. Standards identified a missing progress-board update during review; it
+was fixed before merge. Spec identified that the first browser assertion only
+checked forced-colors activation/backdrop removal; it was strengthened to
+assert computed taskbar color, keyboard-visible focus style/width and wallpaper
+suppression. Local `npm run ci` passed (106 files / 1,727 tests; 98.79%
+statements, 94.90% branches, 99.03% functions, 99.86% lines). Aegis v0.6.7
+scan/check passed at 1,477 triaged findings and zero semantic baseline change.
+`npm audit --audit-level=low`, actionlint, ShellCheck, focused docs tests and
+10 packaging tests passed. Local browser sweep timed out during the boot
+screenshot and is not counted as a pass; the exact hosted PR and post-merge
+sweeps passed.
+
+Compared PR #102's branch tree with main after #107 merged. It had no file
+unique to that branch, and its theme source represented an earlier snapshot;
+closed #102 as superseded with rationale. GitHub auto-deleted the merged #107
+branch; preserved the #102 branch and the other seven non-main refs pending
+semantic review. Authenticated GitHub APIs reported zero open CodeQL,
+Dependabot and secret-scanning alerts. Main is `c4be148`; production still
+serves `webos-v3.25.0`. `CLOUDFLARE_BUILD_TOKEN` is active but write scope is
+unproven; the other local token candidates return 401. GitForge authentication
+remains unavailable. Published the prepared Home link to the enabled Wiki at
+`a3ef3024ec734fc68036ac48fe3e891b242953de`; rendered Home and the canonical
+plan returned HTTP 200. No release/deployment occurred. Remaining acceptance:
+99% statement/branch coverage, manual TH-106 accessibility, TH-107 responsive
+persona review, acceptance matrix, open product issues, and release/deployment
+verification.
+
+### 2026-12-14 — Reconcile remediation plan after PR #107
+
+Updated the current remediation checkpoint, handoff, branch/issue inventory,
+active task record, quality page, and phase status table to distinguish current
+state from historical snapshots.
+Recorded PR #108 as the active documentation reconciliation PR alongside draft
+PR #96; all six open product issues remain unassigned and without milestones.
+Clarified that branch ahead/behind counts do not prove semantic uniqueness, and
+marked the old Aegis v0.6.4/v0.6.6 steps as historical after v0.6.7 adoption.
+
+Focused docs coverage and reference tests passed (2 files / 4 tests), and
+`git diff --check` passed. PR #108's previous head passed CI/E2E run
+`49360548270` and CodeQL run `49360548056`; these receipts predate the current
+uncommitted changes and must not be treated as current-head checks. Fresh
+Standards and Spec reviews found stale candidate instructions, phase states,
+and a coverage link targeting a pre-merge checkpoint; those were corrected.
+Current main remains `c4be148d7e558ceb130ec32f7d322e6c21bd560d`.
+
+### 2026-12-14 — Offline Notepad E2E and theme remediation
+
+PR #108's hosted E2E surfaced a race in the offline-reconnect phase: because
+Notepad is single-instance, the test could type into a covered, previously
+mounted textarea. PR #109 changed the selector to the focused Notepad window
+and asserted textarea focus before typing. Exact-head CI/E2E `49365990134` and
+CodeQL `49365990090` passed; post-merge main CI/E2E `49366996208` and CodeQL
+`49366996173` passed. Main advanced to `617effdcc7d3f0b6a4f7860ba9681e37eef399e8`.
+
+Screenshot review of the offline note exposed a separate Notepad theme defect:
+the component combined a fixed dark surface with theme-dependent dark text.
+Using active surface/ink, border, dim, accent and danger tokens restored
+readability; visible `:focus-visible` outlines replaced removed native focus
+indicators. TDD reproduced the fixed-surface issue in the contrast audit
+before the CSS change. Focused contrast/Notepad tests passed (63 tests), then
+local `npm run ci` passed 106 files / 1,728 tests at 98.79% statements, 94.90%
+branches, 99.03% functions and 99.86% lines. The full local CI preceded the
+final focus-only selector assertion; hosted exact-head CI covered that final
+diff.
+
+The first PR #110 CI run found two existing Aegis missing-focus-indicator
+findings removed by the fix and no added findings. The normalized candidate
+from that exact-head CI artifact was reviewed and installed without manual
+editing; pinned Aegis then verified 1,475 findings with zero drift. Independent
+Standards and Spec reviews found no actionable findings. Exact-head CI/E2E
+`49370546278` and CodeQL `49370546065` passed on `412edd78cd31d10436eb59e411540a9eb7da3f52`.
+Reviewed the initial Notepad, narrow-window, and offline-note screenshots; text,
+metadata, error message and layout remained legible. PR #110 merged through
+protection as `dfc0dd12ed7a1ce70ee2ee580ffe5439bd6cf8ed`. Post-merge CodeQL
+`49371770437` and post-merge CI/E2E `49371770560` passed. Focused docs
+coverage/reference tests passed 4/4 after
+syncing the documentation PR branch with current main; PR #108's new exact-head
+checks and independent diff reviews remain pending.
