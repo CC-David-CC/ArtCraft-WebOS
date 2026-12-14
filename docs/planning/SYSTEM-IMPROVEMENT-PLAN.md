@@ -35,7 +35,68 @@ temporary object write/delete, but do not prove a production deployment.
 
 The dated GitHub, branch, workflow and deployment snapshot is maintained in the [2026-12-02 state audit](../research/GITHUB-STATE-AUDIT-2026-12-02.md). Refresh its sources before taking action; GitHub and production remain authoritative. This plan owns phase status, acceptance criteria and execution order.
 
-### 2026-12-14 quality and system audit
+### Current checkpoint — 2026-12-14 after PR #112
+
+- Main is `815083e611a1d9ecce7aa76eba398424498b627b`. PRs #108–#112 merged
+  through protection after exact-head checks. PR #112's CI/E2E `49387633096`
+  and CodeQL `49387633123` passed. Post-merge CodeQL `49388618115` and CI/E2E
+  `49388618187` both passed on the merge SHA. The preceding main CI run
+  `49384611554` initially failed the offline-note focus assertion after 36/37
+  phases; its hosted rerun passed 37/37 phases on the same SHA. The follow-up
+  waits for the newly created note to render before checking focus.
+- Local full `npm run ci` on the Files markup head reported 106 test files /
+  1,731 tests and coverage 98.79% statements, 94.88% branches, 99.03%
+  functions and 99.86% lines. The 99% statement and branch target remains
+  unmet; measure exact current main again before accepting additional coverage
+  slices. Coverage percentage alone is not an assertion-quality metric.
+- Authenticated GitHub queries report zero open CodeQL, Dependabot and
+  secret-scanning alerts. Safeguards ruleset `26216868` remains active with
+  strict required WebOS CI and CodeQL contexts and no bypass actors.
+- Only draft PR #96 remains open. Six issues (#13, #16, #18, #19, #21, #37)
+  remain.
+  Eight non-main branches have unique commits by graph comparison and remain
+  preserved pending semantic review. Current counts and ownership cautions are
+  in [PR/branch reconciliation](PR-AND-BRANCH-RECONCILIATION.md).
+- Production returns HTTP 200 and serves `webos-v3.25.0`; latest release is
+  still v3.25.0. Current shell token inspection did not prove Pages/R2 deploy
+  scope. The 2026-12-08 temporary object write/delete receipt is not proof of
+  production deploy authorization for the currently available credential.
+  No release or deployment was made. Wiki Home publication was previously
+  verified; the Wiki API endpoint was unavailable in the latest refresh.
+- GitForge authentication and pipeline API access are unavailable. Do not
+  claim a GitForge validation run; keep the GitHub CI mirror as the validated
+  gate until credentials/access are restored.
+
+#### Next work, in dependency order
+
+1. Main CI/E2E `49388618187` and CodeQL `49388618115` are green on `815083e`.
+   Continue to refresh these gates on every future merge.
+2. Review the eight preserved branches one at a time: compare file-level
+   changes, identify upstream/migrated work, preserve unique product behavior,
+   and record a rationale before any PR closure or branch deletion. Prioritize
+   backup/restore (#36 successor), FireCraft/runtime, Page Agent, and mobile
+   integration; never reintroduce the removed browser proxy.
+3. Turn issue #37 into a release acceptance matrix: first-run, notes/editor,
+   Files import/export and byte integrity, populated-profile restore and
+   rollback, keyboard-only paths, offline/reconnect, accessible disclosure,
+   responsive layouts, and manual assistive-technology checks. Track each
+   row's user behavior, public seam, automated/manual evidence, and owner.
+4. Improve statement/branch coverage by risk-ranked vertical slices with
+   failing tests first. Target uncovered error/rollback and capability seams;
+   retain strict existing floors. Require >=99% statements and branches only
+   after the test assertions are reviewed for meaningful behavior.
+5. Complete WCAG 2.1 AAA review beyond contrast: keyboard, focus order, zoom,
+   reflow, non-text contrast, reduced motion, screen-reader names/states, and
+   manual AT/browser combinations. Record each unresolved criterion and owner.
+6. Sequence #16 onboarding after MVP acceptance; keep #13 as long-range
+   umbrella; require reviewed provider/capability contracts before #21/#18;
+   require a documented browser WASM sandbox and resource limits before #19.
+7. Revalidate dependencies, scanners, GitHub alert collections, branch
+   protection and Wiki links before release. Deploy only after exact-release
+   acceptance and verified production write scope; compare production-served
+   assets and service-worker version to the clean tagged build.
+
+### Prior quality and system audit — 2026-12-14 at the PR #107 snapshot
 
 This is the current baseline for the expanded improvement work. PR #103
 merged as `4aa749bb766f49e7b1bc8db929abfb6dca0a6195`; PR #104 exact-head
@@ -267,7 +328,7 @@ candidate from the exact PR run removes two fixed missing-focus findings and
 adds none; its generated baseline is 1,475 findings and passes the pinned scan.
 
 Remaining system work is still open: statement coverage is 98.79% and branch
-coverage 94.90%, below the user's 99% goal; the #37 scenario evidence matrix,
+coverage 94.88%, below the user's 99% goal; the #37 scenario evidence matrix,
 manual keyboard/zoom/assistive-technology and responsive review, branch
 semantic dispositions, release/deployment credential proof, served-byte
 verification, GitForge validation, and current docs PR #108 checks remain.
@@ -286,7 +347,7 @@ record. Dependencies are ordered; each task remains independently reviewable.
 | 2 Release | 2.1 Re-read release runbook and tag workflow. 2.2 Validate credential scopes without disclosing secrets. 2.3 If denied, request an authorized administrator rotation. 2.4 Verify rollback, deploy, then compare served assets/SW/cache and release metadata to the exact build. | Tagged build from verified main is live byte-for-byte with rollback recorded. | v3.25.0 is last known release; write access unproven. |
 | 3 MVP | 3.1 Refresh #37 matrix. 3.2 Verify each supported app handoff one at a time. 3.3 Run populated disposable-profile restore and tamper/quota/interruption/rollback on release build. 3.4 Complete keyboard, zoom, screen-reader and manual AT acceptance. 3.5 Close #37 only after all P0 proof. | Issue-linked workflow/browser/AT evidence with limits. | Release, full handoff and manual AT gaps. |
 | 4 Frontend/accessibility | 4.1 Define browser/device/zoom/input matrix. 4.2 Audit complete critical pages/processes against WCAG 2.1 AA. 4.3 Fix one verified defect per TDD slice. 4.4 Inspect responsive screenshots, reduced motion, contrast and focus. | No critical A/AA failures in declared complete flows; AAA enhancements tracked separately. | Token contrast checks are scoped; full process/device audit pending. |
-| 5 Test quality | 5.1 Recompute clean-main coverage. 5.2 Prioritize gaps in data loss, authorization, bridge trust and recovery. 5.3 Add public-seam tests one failing case at a time. 5.4 Raise floors monotonically only with meaningful behavior. 5.5 Consider bounded mutation testing after cost/target review. | Reproducible per-metric results and useful critical-path assertions. | Current main branch coverage is 94.90% (configured ratchet 94.85%); close the remaining 4.10 points by risk-ranked uncovered behavior, never by asserting meaningless lines. Statement coverage is 98.79%, 0.21 points below target. |
+| 5 Test quality | 5.1 Recompute clean-main coverage. 5.2 Prioritize gaps in data loss, authorization, bridge trust and recovery. 5.3 Add public-seam tests one failing case at a time. 5.4 Raise floors monotonically only with meaningful behavior. 5.5 Consider bounded mutation testing after cost/target review. | Reproducible per-metric results and useful critical-path assertions. | At the PR #107 snapshot, main branch coverage was 94.90% (configured ratchet 94.85%). The latest `815083e` snapshot reports 94.88%, 4.12 points below the 99% target. Statement coverage is 98.79%, 0.21 points below target. Close both gaps through risk-ranked uncovered behavior, never meaningless assertions. |
 | 6 Architecture/security | 6.1 Review broker, iframe RPC, persistence, terminal fallback and third-party boundaries. 6.2 Record evidence-based smells. 6.3 Refactor only for a verified defect or locality benefit. 6.4 Adopt checksum-verified Aegis v0.6.7 and compare findings semantically; keep the generated baseline in sync. | No high-impact unresolved finding; residuals have owners and boundaries. | Aegis v0.6.7 adopted with zero added findings; wider architecture review pending. |
 | 7 Docs/Wiki | 7.1 Refresh stale receipts/indexes. 7.2 Keep task lifecycle, links and module index verified. 7.3 Compare publish-ready Wiki with canonical docs and publish actual drift. 7.4 Document decisions that alter implementation. 7.5 Build a deduplicated acceptance-requirement matrix from active issues, accepted plans, and open PR specs. 7.6 Validate required fields and links in each matrix row. | Current indexes, complete active task evidence and matching Wiki commit; ≥99% of in-scope requirement rows complete and linked, with 100% of P0 rows complete. | Denominator and completeness schema now defined below; row inventory, baseline percentage, and validator remain to be built. |
 | 8 Backlog/branches | 8.1 Review #96 against current scope. 8.2 Compare each branch's unique commits and tree semantics. 8.3 Recover only non-superseded work via reviewed PR. 8.4 Close PRs with rationale; delete branches only after proving no unique/dependent work. | Every issue/PR/ref has a current, evidence-backed disposition. | Eight non-main branches remain. Commit counts alone do not prove unique behavior; #102 is closed as superseded after its tree comparison, while its branch remains preserved. Continue semantic review of the other refs. |
@@ -294,9 +355,10 @@ record. Dependencies are ordered; each task remains independently reviewable.
 #### Research basis and limits
 
 The 99% metric target does not prove defect absence: executed-line coverage
-cannot show assertion quality. Current main branch coverage is 94.90%, 4.10
-percentage points below the requested target; the configured ratchet remains
-94.85%. Statement coverage is 98.79%, 0.21 points below target. Prioritize uncovered branches in backup/restore, capability
+cannot show assertion quality. At the PR #107 snapshot, branch coverage was 94.90%; the latest `815083e`
+measurement is 94.88%, 4.12 percentage points below the requested target. The
+configured ratchet remains 94.85%. Statement coverage is 98.79%, 0.21 points
+below target. Prioritize uncovered branches in backup/restore, capability
 authorization, iframe message validation and the highest-gap modules in the
 coverage report. Docs gates currently measure resolvable references and
 source-module index completeness; they do not provide a meaningful
@@ -500,7 +562,7 @@ Record the score, evidence, untested boundaries and owner in the relevant task r
 3. Implement the smallest missing P0 vertical slice at confirmed user-facing seams. Run focused tests after each slice; do not grow scope into AI, general OS parity, WASM execution, or native delivery.
 4. Finish the remaining C and G accessibility/responsive acceptance; D, E and F are complete and should only be revisited for new evidence.
 5. Improve G only with a measured visual target and screenshot review; avoid a wholesale stylesheet rewrite.
-6. Complete H, then I. The Wiki is published; merge PR #108 only after exact-head checks, and deploy only after the exact reviewed candidate passes repository gates and the credential scope is verified.
+6. Complete H, then I. The Wiki Home has published evidence; revalidate it when Wiki API access returns. Merge PR #112 only after its exact-head checks pass, then refresh main. Deploy only after the exact reviewed candidate passes repository gates and current credential scope is verified.
 
 ## Remaining issue and branch reconciliation
 
