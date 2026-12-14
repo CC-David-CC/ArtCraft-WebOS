@@ -226,8 +226,8 @@ export default function Appearance() {
       <section>
         <h3>Window chrome</h3>
         <p className="dim" style={{ marginTop: -6 }}>
-          “Persona default” follows the current OS persona (macOS puts buttons on
-          the left, GNOME centers the title, tiling WMs drop the shadow…).
+          “Persona default” follows the selected desktop style (macOS puts
+          traffic lights on the left, GNOME centers the title, Omarchy emphasizes keyboard focus).
         </p>
         <div className="row">
           <span className="dim">Window buttons</span>
@@ -285,6 +285,18 @@ export default function Appearance() {
 
       <section>
         <h3>Theme</h3>
+        <div className="seg-row" role="radiogroup" aria-label="Color appearance">
+          <button type="button" role="radio" aria-checked={t.mode === 'system'}
+            className={`chip ${t.mode === 'system' ? 'on' : ''}`}
+            onClick={() => os.setThemeMode('system')}>System</button>
+          <button type="button" role="radio" aria-checked={t.mode === 'light'}
+            className={`chip ${t.mode === 'light' ? 'on' : ''}`}
+            onClick={() => os.setThemeMode('light')}>Light</button>
+          <button type="button" role="radio" aria-checked={t.mode === 'dark'}
+            className={`chip ${t.mode === 'dark' ? 'on' : ''}`}
+            onClick={() => os.setThemeMode('dark')}>Dark</button>
+        </div>
+        <p className="hint">System follows your device preference for paired OS themes.</p>
         <div className="preset-row">
           {Object.entries(THEME_PRESETS).map(([id, p]) => (
             <button

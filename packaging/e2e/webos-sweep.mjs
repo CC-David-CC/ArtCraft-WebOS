@@ -856,11 +856,57 @@ await phase('settings-sections', async () => {
 await phase('settings-appearance-live', async () => {
   await evalJs(`[...document.querySelectorAll('.set-rail button')].find(b => b.textContent.includes('Appearance'))?.click()`);
   await wait(500);
+  const setAppearance = async (mode) => {
+    const selected = await evalJs(`(() => {
+      const group = document.querySelector('[role="radiogroup"][aria-label="Color appearance"]');
+      const button = [...(group?.querySelectorAll('[role="radio"]') || [])].find(b => b.textContent.trim() === ${JSON.stringify(mode)});
+      group?.scrollIntoView({ block: 'center' });
+      button?.click();
+      return Boolean(button);
+    })()`);
+    if (!selected) throw new Error(`color appearance control is missing ${mode}`);
+    await wait(120);
+    return evalJs(`getComputedStyle(document.documentElement).getPropertyValue('--paper').trim()`);
+  };
+  const darkPaper = await setAppearance('Dark');
+  if (darkPaper !== '#202020') throw new Error(`Dark appearance resolved to ${darkPaper}`);
+  await shot('theme-mode-dark');
+  const lightPaper = await setAppearance('Light');
+  if (lightPaper !== '#f3f3f3') throw new Error(`Light appearance resolved to ${lightPaper}`);
+  await shot('theme-mode-light');
+  const systemPaper = await setAppearance('System');
+  const systemExpected = await evalJs(`matchMedia('(prefers-color-scheme: dark)').matches ? '#202020' : '#f3f3f3'`);
+  if (systemPaper !== systemExpected) throw new Error(`System appearance resolved to ${systemPaper}, expected ${systemExpected}`);
+  await shot('theme-mode-system');
+  await send('Emulation.setEmulatedMedia', { features: [{ name: 'forced-colors', value: 'active' }] });
+  await evalJs(`document.querySelector('[role="radiogroup"][aria-label="Color appearance"] [role="radio"]')?.focus()`);
+  await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab' });
+  await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab' });
+  const forcedColors = await evalJs(`(() => {
+    const taskbar = getComputedStyle(document.querySelector('#taskbar'));
+    const control = document.activeElement;
+    const controlStyle = getComputedStyle(control);
+    const wallpaper = document.querySelector('#wallpaper, #fx-wallpaper');
+    return {
+      active: matchMedia('(forced-colors: active)').matches,
+      backdrop: taskbar.backdropFilter,
+      surface: taskbar.backgroundColor,
+      focusVisible: control.matches(':focus-visible'),
+      focusStyle: controlStyle.outlineStyle,
+      focusWidth: parseFloat(controlStyle.outlineWidth),
+      wallpaper: wallpaper ? getComputedStyle(wallpaper).display : 'none',
+    };
+  })()`);
+  if (!forcedColors.active || forcedColors.backdrop !== 'none' || forcedColors.surface === 'rgba(0, 0, 0, 0)'
+      || !forcedColors.focusVisible || forcedColors.focusStyle === 'none' || forcedColors.focusWidth < 2
+      || forcedColors.wallpaper !== 'none') {
+    throw new Error(`forced-colors shell fallback mismatch: ${JSON.stringify(forcedColors)}`);
+  }
+  await shot('forced-colors-shell');
+  await send('Emulation.setEmulatedMedia', { features: [] });
   const before = await evalJs(`document.body.style.background`);
   const clicked = await evalJs(`(() => {
-    const h3 = [...document.querySelectorAll('h3')].find(x => x.textContent.trim() === 'Theme');
-    const row = h3?.nextElementSibling;
-    const btn = row?.querySelector('button.preset:not(.on)');
+    const btn = document.querySelector('.preset-row button.preset:not(.on)');
     if (!btn) return false;
     btn.click();
     return btn.textContent.trim();

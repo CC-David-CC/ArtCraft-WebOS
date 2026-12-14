@@ -13,6 +13,9 @@ History is append-only and records completed work with dated evidence. Do not ed
 - [2026-12-14 PR #103 closeout](planning/SESSIONS.md#2026-12-14--pr-103-merge-and-current-state-refresh) — protected merge, exact PR and post-merge checks, refreshed branches/alerts/deployment, and Aegis blocker follow-up.
 - [2026-12-14 PR #104 closeout](planning/SESSIONS.md#2026-12-14--pr-104-protected-merge) — protected docs merge, exact-head receipts, and refreshed live branch/PR inventory.
 - [2026-12-14 Aegis #308 merge](planning/SESSIONS.md#2026-12-14--aegis-pr-308-merge) — upstream CSS hex false-positive fix, full CI/security receipts, and pending versioned release.
+- [2026-12-14 theme migration and release workflow checkpoint](planning/SESSIONS.md#2026-12-14--theme-migration-and-release-workflow-checkpoint) — current main after PR #106, theme review and CI, local browser/CDP blocker, verified Aegis v0.6.7 release and semantic baseline update.
+- [2026-12-14 FireCraft 0.4.0 pin correction](planning/SESSIONS.md#2026-12-14--firecraft-040-release-pin-correction) — live release evidence, test-first pin alignment and pending PR #107 hosted E2E.
+- [2026-12-14 appearance mode and Omarchy parity](planning/SESSIONS.md#2026-12-14--appearance-mode-and-omarchy-parity) — System/Light/Dark behavior, legacy preference preservation, AAA palette checks and listener-cleanup regression.
 - [History folder](history/README.md) — focused snapshots and migration records.
 - [GitHub releases](https://github.com/aliasfoxkde/ArtCraft-WebOS/releases) — release tags and published artifacts.
 - [GitHub commits](https://github.com/aliasfoxkde/ArtCraft-WebOS/commits/main) — implementation history.

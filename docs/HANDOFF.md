@@ -5,19 +5,28 @@ Last reviewed: 2026-12-14
 
 ## Start or resume work
 
-Main is `ca104014f42fd4c1493ca1db542a20544dc13146` (refreshed 2026-12-14).
-PR #104 merged through protection; exact-head CI/E2E `49260636518`, CodeQL
-`49260636426`, and separate CodeQL check `151553947790` passed. Post-merge
-main checks `49261688220`/`49261688171` passed. Draft PRs #96 and #102 remain
-open; PR #102 awaits Aegis v0.6.7 with the merged scanner false-positive fix.
-Exact merge receipts are in the
+The current feature/theme task is [OS-FEATURES-THEMES.md](tasks/active/OS-FEATURES-THEMES.md),
+with its [phased plan](planning/OS-FEATURES-AND-THEMES.md) and dated
+[research receipt](research/OS-FEATURES-AND-THEMES-2026-12-14.md).
+
+Main is `2272a1415f60b3037b2f12f12abbc9f5c8eed126` (refreshed 2026-12-14).
+PR #106 merged through protection after exact-head CI/E2E and CodeQL passed.
+Post-merge main CI `49333232378` and CodeQL `49333232170` passed. The
+unique work from draft PR #102 has been migrated to
+`feat/os-themes-polish-v0-6-7-2026-12-14`, rebased onto this main, pushed, and
+opened as replacement PR [#107](https://github.com/aliasfoxkde/ArtCraft-WebOS/pull/107).
+Its exact-head checks are pending. Aegis v0.6.7 release run `49336580374`
+passed and all assets passed checksum verification. ArtCraft now uses the
+scanner-generated v0.6.7 baseline; scan and baseline check pass. PR #107 still
+needs current hosted E2E/screenshot review before merge. See the
+[current system improvement plan](planning/SYSTEM-IMPROVEMENT-PLAN.md) and
 [session log](planning/SESSIONS.md).
 
 Authenticated GitHub APIs on 2026-12-14 report 0 open CodeQL, Dependabot and
 secret-scanning alerts. `npm audit` on main reports 0 vulnerabilities. Draft
-PRs #96 and #102 and issues #13, #16, #18, #19, #21 and #37 remain
-product/roadmap work. Eight legacy non-main branches have unique commits and
-remain preserved. Safeguards requires CI and CodeQL, in addition to PRs,
+Open PRs #96 and #102 and issues #13, #16, #18, #19, #21 and #37 remain
+product/roadmap work. Eight non-main remote branches remain preserved pending
+compare and ownership review. Safeguards requires CI and CodeQL, in addition to PRs,
 linear history and deletion/non-fast-forward protection; PR #103 verified the
 exact required contexts before its protected merge.
 

@@ -1389,3 +1389,102 @@ found no remaining findings. Do not merge or tag v0.6.7 until the current
 macOS check passes and GitHub reports the exact PR head clean. After release,
 migrate PR #102 on fresh main, run its semantic Aegis check and exact-head
 CI/E2E, then refresh issues, alerts, branches, Wiki and deployment state.
+
+### 2026-12-14 — OS feature research and theme fidelity first slice
+
+- Created a source-backed research report and phased execution plan for daily-driver shell workflows, personas/themes, Files and app handoff, utilities, accessibility/responsiveness, quality, and review/release. The active ledger decomposes work into OS/TH IDs and records GitForge authentication as blocked; no local runner admission was bypassed.
+- Started isolated branch `feat/os-themes-polish-2026-12-14` from `origin/main` `35c6625`. Added canonical KDE Plasma persona with legacy `bsd` compatibility; ChromeOS palette and centered shelf; curated Windows 11, macOS Tahoe, GNOME Adwaita, KDE Breeze, Material 3 and ChromeOS light/dark pairs; default Windows 11 theme; and persona-specific store/welcome/shell styling.
+- Corrected the known Windows/macOS material mismatch: persistent Windows shell chrome is opaque/tinted and transient flyouts retain Acrylic-like blur; macOS alone uses the Liquid Glass rims/refraction treatment. Updated the relevant design and architecture records.
+- Focused tests passed: 87 tests across persona/theme/state/CSS suites. Changed-file ESLint and `git diff --check` passed using the root checkout's shared dependency link. `tests/terminal.test.jsx` could not transform the linked `sql.js` WASM asset because Vite resolves it outside the isolated worktree; no clean `npm ci`, full CI, browser screenshot review or E2E result was claimed on that original branch.
+- Verified `CLOUDFLARE_BUILD_TOKEN` could read the `artcraft-webos` Pages project. Preview write and URL reviewability were not proven by that check. No production deploy/release occurred.
+- The unique theme implementation is now being migrated onto current main in isolated branch `feat/os-themes-polish-v0-6-7-2026-12-14`; this continuation records the new-head validation separately.
+
+### 2026-12-14 — original theme candidate scanner block
+
+Original PR #102 head `647131829ff684a81cf5a9b399d5ab80e9ace200` passed CodeQL run `49244387640`; CI run `49244387374` stopped at the pinned Aegis v0.6.6 scan. The candidate comparison reported 1,508 baseline findings, 1,516 candidate findings, 71 line-shifted fingerprints, 10 new semantic `magic-number` findings on added palette literals, and two removed semantic findings. The baseline was not changed. Coverage, build, and E2E did not run on that old head. This continuation migrates unique work onto current main and will use the released Aegis v0.6.7 before rescanning.
+
+### 2026-12-14 — upstream scanner fix and v0.6.7 adoption gate
+
+Aegis issue #304's CSS-hex false positive was fixed in upstream PR #308, merged at `0f41fcb67e9944a6d557f90c569470a869ff02ad` after positive and negative fixture coverage. Aegis version-bump PR #313 has now merged through protection at `2eee98d8ca72c7bf6e8a4622414ef0615d2222aa`, with all exact-head CI and security checks passing, including the retried macOS lane. The v0.6.7 tag/release is not yet published. ArtCraft #102 remains open and must be rescanned with the released binary before its full CI/E2E merge gate can pass.
+
+### 2026-12-14 — PR #102 last old-head blocker receipt
+
+On the then-current old PR #102 head `4dc37be2f45fa78af150f94752c9b9e371412cb2`, CodeQL run `49247855655` passed and CI run `49247855718` stopped at pinned Aegis v0.6.6. That head still had 10 semantic CSS-hex magic-number findings; no baseline changes were made. The PR is being reconstructed on current main and will be scanned with released Aegis v0.6.7.
+
+### 2026-12-14 — PR #102 final original-head receipt
+
+The original PR #102 head `e0b16d968ebbf2f9bc8a48445c8aca0352a3e25f` passed CodeQL run `49248370483`; CI run `49248370361` stopped at pinned Aegis v0.6.6 because of the same CSS-hex findings. This original shared head is not being force-pushed; its unique work is being migrated to a fresh current-main branch after the upstream scanner release.
+
+### 2026-12-14 — original theme preview and security blocker
+
+The final original PR #102 follow-up head `f41e78db585d979ceec9a8b5b5fea50069312416` passed CodeQL `49248370483`; CI `49248865310` failed at the Aegis Security scan and did not reach lint, coverage, contrast, build, or E2E. No preview was uploaded; Cloudflare access was proven for project read only. The shared draft branch remains preserved while its unique changes migrate onto a fresh current-main branch.
+
+### 2026-12-14 — theme migration and release workflow checkpoint
+
+ArtCraft PR #106 merged through protection at `2272a1415f60b3037b2f12f12abbc9f5c8eed126`. Its exact-head CI/E2E run `49324747804` and CodeQL `49324747753` passed; post-merge main CI `49333232378` and CodeQL `49333232170` also passed. Rebased the unique PR #102 changes onto that current main in isolated branch `feat/os-themes-polish-v0-6-7-2026-12-14`; the old shared PR/branch remains untouched. Nine commits are ahead at this receipt.
+
+Clean `npm ci` passed (354 packages, zero audit vulnerabilities). Focused theme/state/contrast/Appearance/terminal tests passed (101 across five files). After review found the Windows surface still enabled Liquid Glass refraction, a regression test was added first, implementation restricted refraction to macOS, and the stale persona-architecture description was corrected. Full `npm run ci` now passes (106 files, 1,719 tests) with 98.78% statements, 94.85% branches, 99.03% functions, and 99.86% lines; statements and branches remain below the requested 99%. The initial full E2E sweep bound to port 4219 already used by another checkout and was left undisturbed; rerun on port 4329 loaded the app but produced no screenshot/report after 13 minutes and was stopped. A one-phase boot run timed out at 60 seconds. A clean Chromium about:blank CDP smoke passed, while `Page.navigate`/page-target CDP timed out on both the theme build and clean main build. Local browser E2E is unverified; exact-hosted-head E2E and screenshot review remain required.
+
+Aegis PR #313 merged at `2eee98d8ca72c7bf6e8a4622414ef0615d2222aa`; annotated tag `v0.6.7` points to that release commit. First release dispatch `49328455728` failed because the workflow installed no `zig` executable. Protected PR #314 fixed the fallback to build/run inside the pinned `aegis-builder:1`, pass the actual builder image ID, and mark only `/workspace` safe to Git. PR #314 merged at main `f13cbf83690c8b6e30799fc9468a3e33e11ec46c`; PR checks passed (25 success, one skipped), and post-merge Security and full CI `49332852250` / `49332852234` passed. Corrected release dispatch `49336580374` passed and published all expected assets. Downloaded every archive, WASM, source bundle and the custom attestation manifest; all entries in `checksums.txt` passed `sha256sum -c`. Linux SHA-256 is `3e271786bdabadf909655c33ecf1b56baa8c6c4ab4cf965d955f1c1a3e238deb`; the extracted binary reports 0.6.7. The manifest identifies the tagged source commit, pinned builder metadata and asset hashes; it is checksum-covered, not a cryptographically signed provenance. The v0.6.7 semantic comparison found 1,477 findings versus 1,508 in baseline, zero additions and 31 explained removals (29 valid CSS hex color false positives plus one removed ellipsis heuristic and one stale Trivy heuristic match). Installed the normalized scanner-generated candidate only after this semantic review; scan and baseline `--check` pass with zero moved fingerprints. One preliminary release-container probe used a synthetic image ID and was discarded; the actual local builder image preflight passed with its real digest.
+
+GitForge `auth --status` reports no token. `gitforge check --full` on the Aegis Cargo workspace passed format but rejected workspace Clippy/tests with exit 75 because they require the managed host queue. No queue or runner admission was bypassed; GitForge validation remains blocked. No production deployment occurred. Pushed replacement branch `feat/os-themes-polish-v0-6-7-2026-12-14` and opened PR #107; exact-head checks are pending on the live PR head. The original draft #102 and its branch remain preserved until #107 passes E2E/screenshots and merges.
+
+### 2026-12-14 — FireCraft 0.4.0 release pin correction
+
+PR #107's exact-head CI run `49342956279` failed only the two FireCraft E2E
+version assertions (35/37 phases passed). Independently verified stable
+upstream release v0.4.0, its archive checksum, production BUILD-INFO, and
+deployed JS/WASM/service-worker hashes. Updated the registry, fetch script,
+PWA cache stamp and live-version regression test together. Test-first result:
+the changed expected-version test failed against the old pins, then all six
+registry-version tests passed after alignment. Updated the upstream adoption
+task and system plan; full CI, refreshed hosted checks, screenshot review and
+final parallel Standards/Spec review remain pending. No merge, release,
+deployment or issue/branch closure occurred.
+
+### 2026-12-14 — appearance mode and Omarchy parity
+
+Added persisted System/Light/Dark preference, a `prefers-color-scheme`
+listener, paired-preset resolution across persona changes, legacy-profile
+appearance inference, and System reset behavior. Added an Omarchy light
+palette and AAA contrast coverage. Test-first review found the coarse-pointer
+listener cleanup called `matchMedia` again instead of unsubscribing the exact
+`MediaQueryList`; the regression failed before the fix and passes after using
+the original query object.
+
+Focused state/UI/theme/docs suites passed (165 tests across nine files).
+`npm run ci` passed with 106 files / 1,726 tests and 98.79% statements, 94.90%
+branches, 99.03% functions, 99.86% lines; statement/branch coverage still miss
+the user's 99% goal. Aegis 0.6.7 scan passes at 1,477 findings; the generated
+baseline is semantically unchanged with zero moved fingerprints on its final
+check. The baseline was refreshed by the repository generator after source
+line shifts, not edited manually. Added E2E assertions/screenshots for Dark,
+Light and System modes. First exact-head run `49351842348` passed 36/37
+phases, including the three new mode assertions and both FireCraft bridge
+phases; the preset-switch assertion used a stale adjacent-heading selector
+after the mode row was inserted. It now targets `.preset-row` directly. The
+failed run uploaded 64 screenshots; exact-head rerun and screenshot review
+remain pending. Run fresh parallel Standards/Spec reviews before merge.
+
+### 2026-12-14 — theme accessibility follow-up
+
+The exact `c31ddf3` hosted run `49352819260` passed all required CI stages,
+including 1,727 unit tests, coverage, Aegis, contrast audit, build, all 37 E2E
+phases and screenshots; CodeQL run `49352819284` passed on the same SHA. Review
+of the appearance screenshots confirmed the three palette states changed, but
+the controls sat below the captured viewport. The local E2E attempt on this
+machine failed before setup completed (boot screenshot timeout); a preview on
+the default port belonged to another checkout, so that attempt is not a pass.
+
+Added a forced-colors fallback for shell surfaces, controls, focus and wallpaper,
+plus CSS assertions and a Chrome emulation assertion/screenshot that checks
+the computed taskbar surface, visible focus outline, and hidden wallpaper. The
+appearance E2E scrolls the radio group into view before capturing each mode.
+Focused accessibility tests pass (20); packaging tests pass (10); lint,
+coverage and build pass with 106 files / 1,727 tests and 98.79% statements, 94.90% branches,
+99.03% functions and 99.86% lines. Aegis 0.6.7 still finds exactly 1,477
+triaged findings and zero semantic changes; its generated baseline was updated
+only for the scanner's byte-count metadata after the CSS change. Exact-head
+hosted verification for these latest changes and fresh Standards/Spec reviews
+remain pending. Manual keyboard, zoom, non-text contrast and assistive
+technology review remain open under TH-106.

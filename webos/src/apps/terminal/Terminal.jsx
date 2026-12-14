@@ -34,7 +34,7 @@ const HELP = [
   '  get <path>              read a settings path (try: get ui.scale)',
   '  set <path> <value>      write one (set taskbar.position top)',
   '  persona [id]            show or switch the OS persona',
-  '  theme <preset>          midnight | ocean | forest | sunset | light',
+  '  theme <preset>          apply a built-in or saved preset',
   '  accent <color|#hex>     set the accent color',
   '  wallpaper <url>         wallpaper image ("" clears)',
   '  volume <0-100>          master volume',
@@ -59,7 +59,7 @@ const NAMED = {
   blue: '#60a5fa', indigo: '#818cf8', violet: '#a78bfa', purple: '#c084fc', magenta: '#e879f9', pink: '#f472b6',
 };
 
-const PERSONA_IDS = ['win', 'mac', 'linux', 'bsd', 'android', 'tui'];
+const PERSONA_IDS = ['win', 'mac', 'linux', 'kde', 'android', 'chromeos', 'tui'];
 /* Built-in preset ids + the user's own themes (Settings → Appearance). */
 const PRESET_IDS = Object.keys(THEME_PRESETS);
 const themeIds = (o) => [...PRESET_IDS, ...(o.userThemes || []).map((x) => x.id)];

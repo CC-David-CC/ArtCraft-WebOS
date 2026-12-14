@@ -117,7 +117,7 @@ webos/src/
 `installed` (store app ids; defaults ship, store apps do NOT preinstall — a
 one-time migration drops the old preinstalled list) · `userapps` (custom apps
 created via right-click → Add app…: name, link, icon URL/dataURL, description,
-accent, embed preference) · `theme` (preset, accent, wallpaper CSS/URL/dataURL,
+accent, embed preference) · `theme` (preset, `mode` system|light|dark, accent, wallpaper CSS/URL/dataURL,
 dim, image fit/pos/blur/brightness/saturation — images render in the
 `#wallpaper` fixed layer so filters can apply) · `desktop.order` + `desktop`
 (iconSize, sort) · `groups` (desktop icon groups: `{ id: 'grp-…', name,
@@ -170,16 +170,25 @@ keeps them at the end.
 ### OS personas + welcome screen
 
 `os/personas.js` holds one record per reference desktop (`win`, `mac`,
-`linux`, `bsd`, `android`, `tui`) with its default theme preset, accent and
-taskbar side. `webos.persona` lands on `<body data-persona>` (set in
+`linux`, `kde`, `android`, `chromeos`, `tui`) with its default theme preset,
+accent and taskbar side. The old persisted `bsd` id maps to `kde` on load.
+`webos.persona` lands on `<body data-persona>` (set in
 `state.jsx`) and drives chrome through CSS only — per-persona
 custom-property overrides (`--radius`, `--chrome-blur`, fonts) plus a small
 behavioral block (mac traffic-light order/colors, GNOME centered titles,
-tiling-WM borders instead of shadows, TUI monospace flat chrome).
+KDE Breeze surfaces and shadows, TUI monospace flat chrome).
 `setPersona` applies the persona's one-shot defaults; user tweaks afterwards
 win until re-applied.
 
-`shell/Welcome.jsx` is the first-run overlay: brand + capabilities + the six
+`theme.mode` is `system`, `light`, or `dark`. New profiles follow
+`prefers-color-scheme`; existing profiles without this field infer a fixed
+mode from their saved palette to preserve the first-load appearance. Paired
+persona presets keep their light palette family as the stored selection and
+resolve the matching light/dark preset at render time. Persona changes keep the
+chosen mode; selecting a palette directly records its polarity. Custom themes
+without a curated pair retain their authored colors. Reset restores System.
+
+`shell/Welcome.jsx` is the first-run overlay: brand + capabilities + seven
 persona cards (picking one restyles the live shell behind it) + docs links.
 Guarded by `webos.welcomed`, skipped for `?open=` deep links, reopened from
 Settings → About via the `webos:welcome` window event. Shell version lives in
@@ -363,10 +372,11 @@ sections above and below; this index is the complete file-level map.
 - `src/shell/settings/Appearance.jsx` — Appearance panel: persona/theme pickers, chrome knobs, the wallpaper studio (composite builder)
 - `src/shell/settings/Panels.jsx` — remaining Settings sections (desktop/taskbar/widgets/sound/network/apps/storage/about) + shared section controls
 
-## Liquid Glass design language (win/mac)
+## macOS Liquid Glass and Windows materials
 
-The win and mac personas layer a four-phase glass treatment (plan:
-`LIQUID-GLASS.md`), all of it CSS/attribute-driven so the `:where()`
+The mac persona layers a four-phase Liquid Glass treatment (plan:
+`LIQUID-GLASS.md`); Windows uses persistent Mica-like surfaces and
+transient Acrylic-like flyouts. These treatments are CSS/attribute-driven so the `:where()`
 specificity contract above still holds:
 
 - **Frost + rims (LG1/LG2).** Shared custom properties (`--chrome`,
@@ -575,8 +585,8 @@ overlay in App.jsx — honest about being a browser page, "Power on" reloads).
   `initial` keys; Settings reads `args.initial` to deep-link a section —
   `SECTIONS` is exported for the search index.
 - **Persona styling stays CSS-only**: `body[data-persona]` rules — win =
-  centered 580px panel, linux/bsd = left-anchored, mac = raised over the
-  dock, tui = full-width monospace column.
+  centered 580px panel, linux/kde = left-anchored, mac = raised over the
+  dock, ChromeOS = shelf layout, tui = full-width monospace column.
 
 ## Terminal 3.0 — wosh on xterm.js (2.9.0)
 
@@ -690,9 +700,10 @@ tokens (`--radius`, `--chrome-blur`, `--ctl-radius`, `--menu-radius`) and a
 them into per-persona control shaping. On top sit persona-specific chrome
 skins: mac (traffic-light dot buttons, absolutely centred title, floating
 centred dock), linux (GNOME headerbar: centred title, pill buttons, calm
-focus ring), bsd (hairline borders, zero radii, mono titles, no shadows),
-android (inset pill dock, round buttons, 999 px search/user pills), tui (flat
-mono panels, accent borders, CRT scanline overlay). Floating docks carry
+focus ring), kde (Breeze palette and clear focus treatment), ChromeOS
+(browser-first shell and centered shelf), android (inset pill dock, round
+buttons, 999 px search/user pills), tui (flat mono panels, accent borders,
+CRT scanline overlay). Floating docks carry
 their own autohide transforms — the combined
 `translate(-50%, …)`/inset-pill variants must exist per persona because the
 generic `body[data-tb-autohide] #taskbar` rules would otherwise win or
@@ -726,7 +737,7 @@ to their `DEFAULT_*` consts — installed apps, pins, groups, files kept) and
 shared with the Storage panel via the exported `factoryReset()` in
 `state.jsx` — one implementation, two entries.
 
-Validation: `tests/personas-theme.test.js` asserts the six personas' dataset,
+Validation: `tests/personas-theme.test.js` asserts the seven personas' dataset,
 `--radius` and computed font, the four knobs on a live window (flex-direction,
 title position, box-shadow, font), and that About → "Reset look & layout"
 lands the state slices back on defaults. The deprecated
@@ -826,7 +837,7 @@ block (attribute OUTSIDE `:where()` — these rules must outrank the base
   ("Editor's pick").
 - **android → Play**: pill search (999 px, wider), 20 px cards, 26 px hero,
   pill Install buttons.
-- **bsd/tui → dense list**: hero hidden, grid becomes a single-column
+- **tui → dense list**: hero hidden, grid becomes a single-column
   bordered list, tag chips hidden, buttons become accent-outlined bracket
   verbs.
 
@@ -882,7 +893,7 @@ JS-eval fallback.
 
 ### Liquid Glass design language (3.6.0)
 
-The win/mac personas gained the four-phase glass treatment described in
+The mac persona gained the four-phase glass treatment described in
 "OS personas" above (frost tokens, focused-window specular rim, `--paper`
 document fill fixing the Daylight dark-on-dark defect, anchored
 rise/drop/unfold motion with reduced-motion gates, and the Chromium-only

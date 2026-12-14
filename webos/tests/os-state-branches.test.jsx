@@ -171,11 +171,51 @@ describe('state.jsx — effect fallbacks', () => {
     expect(cur.mobile).toBe(true); // a coarse pointer is a mobile OS
   });
 
+  it('removes the coarse-pointer listener from the MediaQueryList it subscribed to', () => {
+    const lists = [];
+    const original = window.matchMedia;
+    window.matchMedia = vi.fn((query) => {
+      const list = {
+        matches: false,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+      };
+      lists.push({ query, list });
+      return list;
+    });
+    mount();
+    const pointer = lists
+      .filter(({ query }) => query === '(pointer: coarse)')
+      .find(({ list }) => list.addEventListener.mock.calls.length > 0).list;
+    const listener = pointer.addEventListener.mock.calls[0][1];
+    cleanup();
+    expect(pointer.removeEventListener).toHaveBeenCalledWith('change', listener);
+    window.matchMedia = original;
+  });
+
+  it('uses desktop-safe defaults when matchMedia is unavailable', () => {
+    const original = window.matchMedia;
+    window.matchMedia = undefined;
+    mount();
+    expect(cur.mobile).toBe(false);
+    expect(cur.theme.mode).toBe('system');
+    cleanup();
+    window.matchMedia = original;
+  });
+
+  it('tolerates a MediaQueryList without removeEventListener', () => {
+    const original = window.matchMedia;
+    window.matchMedia = vi.fn(() => ({ matches: false, addEventListener: vi.fn() }));
+    mount();
+    cleanup();
+    window.matchMedia = original;
+  });
+
   it('a nullish transparency falls back to the full-strength chrome', () => {
     mount();
     act6((o) => o.setUi({ transparency: null }));
     expect(document.documentElement.style.getPropertyValue('--chrome'))
-      .toBe('rgba(16, 20, 30, 0.820)');
+      .toBe('rgba(243, 243, 243, 0.930)');
   });
 
   it('a zero scale falls back to the default font size', () => {
