@@ -121,6 +121,65 @@ Production/release evidence remains at v3.25.0 and a
 prior Cloudflare credential probe returned HTTP 401; validate current deploy
 access without exposing credentials before attempting a release.
 
+### 2026-12-14 continuation — current main, quality target, and release gate
+
+Current ArtCraft `main` is `6db86093ca7c42c880f9438b051f6bb6a90d5f4d`.
+PR #105's exact-head and post-merge CI/E2E and CodeQL runs passed. A fresh
+`npm ci` at this SHA installed 354 packages and found zero vulnerabilities.
+Two local coverage runs agreed: 106 test files / 1,708 tests, 98.78%
+statements (9,132/9,244), 94.86% branches (5,895/6,214), 99.03% functions
+(2,359/2,382), and 99.86% lines (7,191/7,201). `npm run ci` passed lint,
+coverage, and the production build on this SHA. The local browser sweep and
+GitForge CI are not thereby proven. Authenticated GitHub refresh found open
+PRs #96/#102, issues #13/#16/#18/#19/#21/#37, and zero open CodeQL,
+Dependabot, or secret-scanning alerts.
+
+The user's 2026-12-14 request supersedes this plan's earlier description of
+99% coverage as merely aspirational: the execution target is now at least 99%
+for statements, branches, functions, and lines. Current functions and lines
+already meet that target; statements are 0.22 points short and branches are
+4.14 points short. Do not lower existing floors or game totals with dead-code
+removal, empty assertions, or broad ignores. Add behavior tests at public
+seams, prioritizing recovery, capability authorization, bridge validation,
+and the current branch-gap ranking (WASI, Task Manager, Editor, Photos image
+operations, EmbedFrame); update the floors only after two matching full runs.
+Documentation coverage is the share of unique requirement rows that contain
+their source issue/spec, owner and status, canonical documentation link (or
+an explicit reason none is needed), acceptance criteria, and implementation
+and test/evidence links when implemented. Unimplemented rows must link to an
+accepted plan and name the next action. The target is at least 99% overall
+and 100% for P0 rows. The denominator is every unique acceptance requirement
+in active issues, accepted plans, and open PR specs; duplicate statements are
+one row linked to each source. The initial row inventory and automated
+field/link validator remain to be completed. Existing docs gates enforce
+100% source-module index entries and resolvable references. Content accuracy
+and usefulness still require review, not a fabricated score.
+
+The accessibility goal is a criterion-by-criterion WCAG 2.1 audit of declared
+critical workflows: resolve A/AA failures before claiming AA conformance, and
+track AAA criteria as explicit targets with evidence and documented
+exceptions. A token-contrast script alone is not a WCAG conformance claim.
+The current exact production release is still v3.25.0; root and service-worker
+HTTP 200 responses do not prove current-main deployment. No Cloudflare deploy
+credential or matching served build has been verified.
+
+Aegis PR #313 proposes v0.6.7 from head
+`070424f4bfcd54c23b68bcfe7051f56c35ee8031`, based on Aegis main
+`cd7de34c552c00e661e4d834a15829ed0a12ccf0`. Its security workflow
+`49317804042` passed. CI `49317804126` passed Linux and Windows tests,
+coverage, CodeQL, format, build, policy, dependency and link checks; the
+macOS test job timed out/cancelled after 15 minutes with no hosted runner
+assigned and was requeued. Do not merge until that exact-head macOS check
+completes successfully and GitHub reports the PR clean. Only then publish the
+versioned release and migrate ArtCraft PR #102 onto fresh main.
+
+GitForge was checked locally on ArtCraft main: `gitforge auth --status`
+reports no token, and `gitforge check --fast` fails because this Node/Vite
+repository has no `Cargo.toml` and the CLI falls back to `cargo fmt` and
+workspace Cargo checks. Treat GitForge validation as blocked until an
+authenticated GitForge pipeline that supports this project is configured;
+GitHub Actions remains the verified CI evidence.
+
 #### Expanded executable phases
 
 Close each task only with an exact commit, focused regression evidence,
@@ -135,23 +194,25 @@ record. Dependencies are ordered; each task remains independently reviewable.
 | 3 MVP | 3.1 Refresh #37 matrix. 3.2 Verify each supported app handoff one at a time. 3.3 Run populated disposable-profile restore and tamper/quota/interruption/rollback on release build. 3.4 Complete keyboard, zoom, screen-reader and manual AT acceptance. 3.5 Close #37 only after all P0 proof. | Issue-linked workflow/browser/AT evidence with limits. | Release, full handoff and manual AT gaps. |
 | 4 Frontend/accessibility | 4.1 Define browser/device/zoom/input matrix. 4.2 Audit complete critical pages/processes against WCAG 2.1 AA. 4.3 Fix one verified defect per TDD slice. 4.4 Inspect responsive screenshots, reduced motion, contrast and focus. | No critical A/AA failures in declared complete flows; AAA enhancements tracked separately. | Token contrast checks are scoped; full process/device audit pending. |
 | 5 Test quality | 5.1 Recompute clean-main coverage. 5.2 Prioritize gaps in data loss, authorization, bridge trust and recovery. 5.3 Add public-seam tests one failing case at a time. 5.4 Raise floors monotonically only with meaningful behavior. 5.5 Consider bounded mutation testing after cost/target review. | Reproducible per-metric results and useful critical-path assertions. | Current branch coverage is 94.86% (ratchet 94.85%); close remaining 4.14 points by risk-ranked uncovered behavior, never by asserting meaningless lines. |
-| 6 Architecture/security | 6.1 Review broker, iframe RPC, persistence, terminal fallback and third-party boundaries. 6.2 Record evidence-based smells. 6.3 Refactor only for a verified defect or locality benefit. 6.4 Keep Aegis v0.6.6 pinned; compare findings semantically. | No high-impact unresolved finding; residuals have owners and boundaries. | No current alerts; source review pending. |
-| 7 Docs/Wiki | 7.1 Refresh stale receipts/indexes. 7.2 Keep task lifecycle, links and module index verified. 7.3 Compare publish-ready Wiki with canonical docs and publish actual drift. 7.4 Document decisions that alter implementation. | Current indexes, complete active task evidence and matching Wiki commit. | This audit refreshes the handoff and quality receipts; compare and publish the remaining Home-page drift after merge. |
+| 6 Architecture/security | 6.1 Review broker, iframe RPC, persistence, terminal fallback and third-party boundaries. 6.2 Record evidence-based smells. 6.3 Refactor only for a verified defect or locality benefit. 6.4 Keep v0.6.6 pinned until v0.6.7 is released and verified; then adopt the released pin and compare findings semantically. | No high-impact unresolved finding; residuals have owners and boundaries. | No current alerts; source review pending. |
+| 7 Docs/Wiki | 7.1 Refresh stale receipts/indexes. 7.2 Keep task lifecycle, links and module index verified. 7.3 Compare publish-ready Wiki with canonical docs and publish actual drift. 7.4 Document decisions that alter implementation. 7.5 Build a deduplicated acceptance-requirement matrix from active issues, accepted plans, and open PR specs. 7.6 Validate required fields and links in each matrix row. | Current indexes, complete active task evidence and matching Wiki commit; ≥99% of in-scope requirement rows complete and linked, with 100% of P0 rows complete. | Denominator and completeness schema now defined below; row inventory, baseline percentage, and validator remain to be built. |
 | 8 Backlog/branches | 8.1 Review #96 against current scope. 8.2 Compare each branch's unique commits and tree semantics. 8.3 Recover only non-superseded work via reviewed PR. 8.4 Close PRs with rationale; delete branches only after proving no unique/dependent work. | Every issue/PR/ref has a current, evidence-backed disposition. | Eight legacy non-main branches contain unique work; preserve. |
 
 #### Research basis and limits
 
-The 99% target is an aspiration, not proof of defect absence: executed-line
-coverage cannot show assertion quality. Current branch coverage is 94.86%,
-4.14 percentage points below the aspirational target; the configured ratchet
-remains 94.85%. Prioritize uncovered branches in backup/restore, capability
+The 99% metric target does not prove defect absence: executed-line coverage
+cannot show assertion quality. Current branch coverage is 94.86%, 4.14
+percentage points below the requested target; the configured ratchet remains
+94.85%. Prioritize uncovered branches in backup/restore, capability
 authorization, iframe message validation and the highest-gap modules in the
 coverage report. Docs gates currently measure resolvable references and
-source-module index completeness; they do not provide a meaningful 99%
-content-quality score. Add document-type coverage only where requirements can
-be tested mechanically, and review factual completeness manually. WCAG applies to complete pages and
-processes; W3C cautions against requiring AAA for an entire site. Use WCAG 2.1
-AA for declared conformance and pursue AAA enhancements where appropriate.
+source-module index completeness; they do not provide a meaningful
+content-quality score. Define a traceable denominator for documentation
+coverage, mechanically verify references and module/task linkage, and review
+factual completeness manually. WCAG applies to complete pages and processes;
+W3C cautions against claiming AAA conformance for an entire site without
+evidence. Audit each declared workflow against applicable AAA criteria and
+record unmet criteria rather than implying blanket conformance.
 GitHub recommends least-privilege token permissions and full-length SHA pins
 for actions. Vite's CI is a comparison for empty workflow permissions,
 disabled checkout credential persistence, cancellation of stale runs and an
